@@ -1,0 +1,59 @@
+# Verificação: verificador único e time de revisores
+
+Base: o modelo julga mal o próprio trabalho e prefere a própria resposta. Por isso o verificador é NOVO, somente leitura e não vê o relatório do construtor nem o seu raciocínio. Outra família de modelo ajuda, mas custa cota: use-a só onde a tarefa ganha com isso (abaixo).
+
+## Qual família em cada revisor
+
+Padrão: **Claude** (revisor Claude da tabela do SKILL.md). Troque UM revisor para **Gemini** (`gemini-4-carbon-medium`) só se Gemini estiver NORMAL e a tarefa tiver um destes ganhos:
+
+| Situação | Revisor que vai para Gemini |
+|---|---|
+| Mudança de risco: autenticação/autorização, SQL/migrations, dados pessoais, infra/CI | foco A (cumpre o pedido); B (segurança) fica Claude |
+| Interface com fluxo novo ou alterado | foco D (UX) |
+| Conselho ou tarefa difícil em que o construtor foi Opus | foco A |
+| Construtor foi Gemini (Best of N, substituto por cota) | nenhum: todos Claude |
+
+Ajustes pela cota (seção Cota do SKILL.md):
+- Gemini CURTA: todos Claude, sem exceção.
+- Claude CURTA: todos Gemini, exceto se o construtor também foi Gemini; aí use 1 revisor Claude `--effort low` no foco A.
+- Na dúvida, ou em tarefa média comum: Claude.
+
+## O que o verificador recebe (e só isso)
+
+- o pedido original do usuário;
+- onde está o diff: `git diff` no código principal, ou `git diff <base>...HEAD` na worktree de integração/vencedora;
+- a lista de arquivos alterados (`git diff --stat`);
+- os critérios de aceite e os comandos de teste;
+- o seu FOCO (abaixo).
+
+Use [templates/verificador.md](../templates/verificador.md). Inicie com `--worktree current` ou `--worktree branch:<branch>`, conforme onde o diff estiver.
+
+## Verificador único (padrão Média e mudanças não grandes)
+
+1 worker, foco "cumpre o pedido + casos de borda + critérios de aceite". Família: conforme a seção acima.
+
+Se o trabalho veio de faixas, acrescente o foco "as partes funcionam juntas" e peça a suite completa.
+
+## Time de revisores (MUDANÇA GRANDE, em qualquer padrão)
+
+Grande = mais de ~300 linhas ou ~10 arquivos no diff, ou toca autenticação/autorização, SQL/migrations, dados pessoais, infra/CI.
+
+Escolha de 2 a 4 revisores, cada um com UM foco, conforme o que o diff toca:
+
+| Foco | Quando incluir |
+|---|---|
+| A. Cumpre o pedido + casos de borda + testes | sempre |
+| B. Segurança (entrada, autenticação, injeção, segredos, permissões) | toca entrada externa, autenticação, SQL, arquivos, rede, segredos |
+| C. Simplicidade (código fora do escopo, complexidade, duplicação) | diff grande |
+| D. UX (fluxo, mensagens, acessibilidade, estados vazios/erro) | toca interface |
+
+Família de cada um: seção "Qual família em cada revisor". Focos diferentes já diversificam o olhar mesmo com todos em Claude. Inicie todos juntos (forma paralela do [orca.md](orca.md)), no máximo 4, e encerre o turno.
+
+## Rodadas de correção
+
+1. Junte os problemas de todos os revisores numa lista única, sem duplicatas, com arquivo, problema e por quê.
+2. UM worker de correção (construtor padrão, ou o difícil se a tarefa era difícil), no MESMO local do diff, com essa lista e os mesmos limites de arquivos.
+3. Rode revisores NOVOS, nunca os anteriores, só nos focos que reprovaram.
+4. No máximo 2 rodadas. Se ainda reprovar, pare: vira pendência com a lista do que ficou aberto.
+
+Divergência entre revisores (um aprova, outro aponta problema): o problema vale, a menos que seja claramente fora do pedido. Nesse caso, registre no relatório como "não corrigido por estar fora do escopo".

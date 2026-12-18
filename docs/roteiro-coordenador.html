@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>jefsu — Qual modelo usar como coordenador</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #1f2328; --muted: #59636e; --line: #d0d7de; --soft: #f6f8fa;
+    --forte: #8250df; --forte-bg: #f3effc;
+    --medio: #1a7f64; --medio-bg: #e9f6f1;
+    --leve: #6e7781;  --leve-bg: #f0f1f3;
+    --claude: #c8643b; --gemini: #3b6fc8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.45;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 16mm 17mm 14mm; position: relative; page-break-after: always; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  .foot { position: absolute; bottom: 8mm; left: 17mm; right: 17mm; font-size: 8pt; color: var(--muted);
+          display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 2mm; }
+  h1 { font-size: 26pt; line-height: 1.15; margin: 0 0 4mm; letter-spacing: -0.5px; }
+  h2 { font-size: 15pt; margin: 0 0 3mm; }
+  h2 .n { color: var(--forte); margin-right: 6px; }
+  h3 { font-size: 11pt; margin: 4mm 0 2mm; }
+  p { margin: 0 0 2.5mm; }
+  .lead { font-size: 12pt; color: var(--muted); margin-bottom: 8mm; }
+  .muted { color: var(--muted); }
+  .small { font-size: 8.5pt; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: var(--soft); padding: 0 3px; border-radius: 3px; }
+  .box { border: 1px solid var(--line); border-radius: 6px; padding: 3mm 4.5mm; margin-bottom: 4mm; }
+  .rule { border-left: 4px solid var(--forte); background: var(--forte-bg); border-radius: 0 6px 6px 0; padding: 5mm 6mm; margin-bottom: 7mm; font-size: 13pt; }
+  .rule b { color: var(--forte); }
+  table { border-collapse: collapse; width: 100%; font-size: 9.5pt; }
+  th, td { text-align: left; vertical-align: top; padding: 1.8mm 2.5mm; border-bottom: 1px solid var(--line); }
+  th { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); font-weight: 600; }
+  .tag { display: inline-block; font-size: 8.5pt; font-weight: 600; padding: 0.4mm 2.2mm; border-radius: 10px; white-space: nowrap; }
+  .t-forte { color: var(--forte); background: var(--forte-bg); }
+  .t-medio { color: var(--medio); background: var(--medio-bg); }
+  .t-leve  { color: var(--leve);  background: var(--leve-bg); }
+  .fam-c { color: var(--claude); font-weight: 600; }
+  .fam-g { color: var(--gemini); font-weight: 600; }
+  .toc { columns: 2; column-gap: 8mm; font-size: 10pt; margin: 0; padding-left: 5mm; }
+  .toc li { margin-bottom: 1.5mm; }
+  .takeaway { background: var(--soft); border-radius: 6px; padding: 3mm 4.5mm; font-size: 9.8pt; margin-top: 2mm; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 3.2mm 4mm; margin-bottom: 3.2mm; break-inside: avoid; }
+  .card .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; margin-bottom: 1.2mm; }
+  .card .q { font-weight: 600; font-size: 10.5pt; }
+  .card .meta { font-size: 8.8pt; color: var(--muted); margin-bottom: 1mm; }
+  .card p { font-size: 9.5pt; margin: 0; }
+  .card.forte { border-left: 4px solid var(--forte); }
+  .card.medio { border-left: 4px solid var(--medio); }
+  .card.misto { border-left: 4px solid var(--forte); border-image: linear-gradient(var(--forte) 50%, var(--medio) 50%) 1; border-radius: 0 6px 6px 0; }
+  ul.check { list-style: none; padding: 0; margin: 0; font-size: 9.5pt; }
+  ul.check li { padding-left: 5mm; position: relative; margin-bottom: 1.4mm; }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: 1.6mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; }
+  ul.up li::before { background: var(--forte); }
+  ul.down li::before { background: var(--medio); }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- ============ PÁGINA 1: CAPA ============ -->
+<section class="page">
+  <div class="muted small" style="letter-spacing:1px;text-transform:uppercase;margin-bottom:3mm">Roteiro · skill jefsu · novembro de 2026</div>
+  <h1>Qual modelo usar como coordenador</h1>
+  <p class="lead">Quando vale pagar por um Opus ou um Gemini mais avançado no papel de coordenador, e quando um modelo médio basta. Vale para o Antigravity (Gemini) e para o Claude Code (Claude), ambos rodando dentro do Orca.</p>
+
+  <div class="rule"><b>Regra em uma frase:</b> use coordenador forte só quando a tarefa depende do <b>julgamento</b> dele. Quando ele só segue o roteiro, o médio basta.</div>
+
+  <h3>Cola rápida</h3>
+  <table>
+    <tr><th style="width:40%">Situação</th><th>Antigravity</th><th>Claude Code</th></tr>
+    <tr><td><b>Padrão</b>: tarefa simples ou média com pedido claro (a maioria)</td>
+        <td><span class="tag t-medio">Médio</span><br><code>gemini-4-hydrogen-medium</code></td>
+        <td><span class="tag t-medio">Médio</span><br><code>/model sonnet</code></td></tr>
+    <tr><td>Tarefa simples e repetitiva, com a cota do coordenador apertada</td>
+        <td><span class="tag t-leve">Leve</span><br><code>gemini-3.8-flash-high</code> (testar antes)</td>
+        <td><span class="tag t-medio">Médio</span><br>Sonnet</td></tr>
+    <tr><td>Conselho de modelos, ou tarefa grande e mal definida</td>
+        <td><span class="tag t-forte">Forte</span><br><code>gemini-4-hydrogen-high</code> ou <code>-xhigh</code></td>
+        <td><span class="tag t-forte">Forte</span> no planejamento<br>Opus, depois Sonnet (seção 5)</td></tr>
+    <tr><td>O coordenador médio já errou nessa tarefa</td>
+        <td><span class="tag t-forte">Forte</span><br>Hydrogen high</td>
+        <td><span class="tag t-forte">Forte</span><br>Opus</td></tr>
+  </table>
+
+  <h3 style="margin-top:8mm">Neste roteiro</h3>
+  <ol class="toc">
+    <li>Como o coordenador gasta tokens</li>
+    <li>Onde o coordenador realmente pensa</li>
+    <li>Árvore de decisão</li>
+    <li>Seis exemplos comentados</li>
+    <li>Trocar de modelo no meio (Claude Code)</li>
+    <li>Cota de cada família</li>
+    <li>Sinais para subir ou descer</li>
+  </ol>
+
+  <div class="box" style="margin-top:8mm">
+    <div class="small muted" style="margin-bottom:1.5mm"><b>Legenda usada nos gráficos</b></div>
+    <span class="tag t-forte">Forte</span> Opus · Hydrogen high/xhigh &nbsp;&nbsp;
+    <span class="tag t-medio">Médio</span> Sonnet · Hydrogen medium &nbsp;&nbsp;
+    <span class="tag t-leve">Leve</span> Gemini Flash<br>
+    <span style="display:inline-block;margin-top:2mm"><span class="fam-c">●</span> família Claude &nbsp;&nbsp; <span class="fam-g">●</span> família Gemini</span>
+  </div>
+
+  <div class="foot"><span>jefsu · roteiro do coordenador</span><span>1</span></div>
+</section>
+
+<!-- ============ PÁGINA 2: TOKENS ============ -->
+<section class="page">
+  <h2><span class="n">1</span>Como o coordenador gasta tokens</h2>
+  <p>O coordenador não fica ligado o tempo todo. Ele dispara os workers, <b>encerra o turno</b> e o Orca o acorda quando algo acontece: worker terminou, fez uma pergunta ou falhou. A cada acordada, o <b>contexto inteiro é enviado de novo</b> ao modelo.</p>
+
+  <svg viewBox="0 0 680 236" width="100%" style="margin:2mm 0 4mm">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#59636e"/></marker>
+      <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8250df"/></marker>
+    </defs>
+    <!-- você -->
+    <rect x="10" y="85" width="95" height="50" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="57" y="114" text-anchor="middle" font-size="13" font-weight="600">Você</text>
+    <line x1="105" y1="110" x2="160" y2="110" stroke="#59636e" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="132" y="102" text-anchor="middle" font-size="10" fill="#59636e">/jefsu</text>
+    <!-- coordenador -->
+    <rect x="162" y="70" width="150" height="80" rx="8" fill="#f3effc" stroke="#8250df" stroke-width="1.5"/>
+    <text x="237" y="102" text-anchor="middle" font-size="13" font-weight="600">Coordenador</text>
+    <text x="237" y="120" text-anchor="middle" font-size="10" fill="#59636e">specs · padrão · integração</text>
+    <text x="237" y="135" text-anchor="middle" font-size="10" fill="#59636e">nunca escreve código</text>
+    <line x1="312" y1="98" x2="380" y2="98" stroke="#59636e" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="346" y="90" text-anchor="middle" font-size="10" fill="#59636e">worker-start</text>
+    <!-- orca -->
+    <rect x="382" y="70" width="80" height="80" rx="8" fill="#ffffff" stroke="#59636e" stroke-width="1.5"/>
+    <text x="422" y="114" text-anchor="middle" font-size="13" font-weight="600">Orca</text>
+    <!-- workers -->
+    <line x1="462" y1="90" x2="520" y2="45" stroke="#59636e" stroke-width="1.2" marker-end="url(#a)"/>
+    <line x1="462" y1="110" x2="520" y2="110" stroke="#59636e" stroke-width="1.2" marker-end="url(#a)"/>
+    <line x1="462" y1="130" x2="520" y2="175" stroke="#59636e" stroke-width="1.2" marker-end="url(#a)"/>
+    <rect x="522" y="22" width="150" height="44" rx="7" fill="#fff" stroke="#c8643b" stroke-width="1.5"/>
+    <text x="597" y="41" text-anchor="middle" font-size="11.5" font-weight="600">Construtor</text>
+    <text x="597" y="57" text-anchor="middle" font-size="10" fill="#c8643b">Claude Sonnet / Opus</text>
+    <rect x="522" y="88" width="150" height="44" rx="7" fill="#fff" stroke="#c8643b" stroke-width="1.5"/>
+    <text x="597" y="107" text-anchor="middle" font-size="11.5" font-weight="600">Revisor (padrão)</text>
+    <text x="597" y="123" text-anchor="middle" font-size="10" fill="#c8643b">Claude Sonnet</text>
+    <rect x="522" y="154" width="150" height="44" rx="7" fill="#fff" stroke="#3b6fc8" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="597" y="173" text-anchor="middle" font-size="11.5" font-weight="600">Revisor extra</text>
+    <text x="597" y="189" text-anchor="middle" font-size="10" fill="#3b6fc8">Gemini, quando a tarefa pede</text>
+    <!-- loop de acordar -->
+    <path d="M422,150 C422,215 237,215 237,152" fill="none" stroke="#8250df" stroke-width="2" marker-end="url(#ap)"/>
+    <text x="330" y="228" text-anchor="middle" font-size="11" fill="#8250df" font-weight="600">Orca acorda o coordenador: contexto inteiro reenviado</text>
+  </svg>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">Quantas vezes ele acorda, por padrão</h3>
+      <svg viewBox="0 0 320 200" width="100%">
+        <g font-size="10.5">
+          <text x="0" y="24">Simples</text>
+          <rect x="72" y="12" width="36" height="18" rx="3" fill="#1a7f64"/><text x="114" y="25" fill="#59636e">~2</text>
+          <text x="0" y="60">Média</text>
+          <rect x="72" y="48" width="72" height="18" rx="3" fill="#1a7f64"/><text x="150" y="61" fill="#59636e">~4</text>
+          <text x="0" y="96">Faixas</text>
+          <rect x="72" y="84" width="108" height="18" rx="3" fill="#1a7f64"/><text x="186" y="97" fill="#59636e">~6</text>
+          <text x="0" y="132">Best of N</text>
+          <rect x="72" y="120" width="144" height="18" rx="3" fill="#1a7f64"/><text x="222" y="133" fill="#59636e">~8</text>
+          <text x="0" y="168">Conselho</text>
+          <rect x="72" y="156" width="216" height="18" rx="3" fill="#8250df"/><text x="294" y="169" fill="#59636e">~12</text>
+        </g>
+        <line x1="72" y1="6" x2="72" y2="182" stroke="#d0d7de"/>
+        <text x="72" y="197" font-size="9" fill="#59636e">Estimativa para uma execução sem imprevistos</text>
+      </svg>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Tokens acumulados em 6 acordadas</h3>
+      <svg viewBox="0 0 320 200" width="100%">
+        <!-- eixo: x 6 acordadas em 40..300 ; y 0..250k em 170..10 -->
+        <g stroke="#eaeef2"><line x1="40" y1="170" x2="305" y2="170"/><line x1="40" y1="106" x2="305" y2="106"/><line x1="40" y1="42" x2="305" y2="42"/></g>
+        <g font-size="9" fill="#59636e" text-anchor="end"><text x="35" y="173">0</text><text x="35" y="109">100k</text><text x="35" y="45">200k</text></g>
+        <g font-size="9" fill="#59636e" text-anchor="middle">
+          <text x="50" y="184">1</text><text x="100" y="184">2</text><text x="150" y="184">3</text><text x="200" y="184">4</text><text x="250" y="184">5</text><text x="300" y="184">6</text>
+        </g>
+        <text x="175" y="197" font-size="9" fill="#59636e" text-anchor="middle">acordada</text>
+        <!-- médio: 23,50,81,116,155,198 ; y = 170 - v*0.64 -->
+        <polyline fill="none" stroke="#1a7f64" stroke-width="2.5" points="50,155.3 100,138 150,118.2 200,95.8 250,70.8 300,43.3"/>
+        <!-- high: 30,64,102,144,190,240 -->
+        <polyline fill="none" stroke="#8250df" stroke-width="2.5" points="50,150.8 100,129 150,104.7 200,77.8 250,48.4 300,16.4"/>
+        <g font-size="10" font-weight="600"><text x="258" y="14" fill="#8250df">high</text><text x="266" y="88" fill="#1a7f64">médio</text></g>
+      </svg>
+      <div class="small muted">Ilustrativo: mostra a forma da curva, não é medição. Considera ~20k de contexto inicial, +4k por acordada e raciocínio de ~3k (médio) ou ~10k (high) por turno.</div>
+    </div>
+  </div>
+
+  <div class="takeaway"><b>Dois botões de economia:</b> (1) <b>menos acordadas</b>, escolhendo o padrão mais simples que resolve; (2) <b>menos raciocínio por acordada</b>, com o coordenador no médio. O high cobra o raciocínio extra em <i>toda</i> acordada, inclusive nas que só rodam um comando do Orca.</div>
+
+  <div class="foot"><span>jefsu · roteiro do coordenador</span><span>2</span></div>
+</section>
+
+<!-- ============ PÁGINA 3: ONDE PENSA + ÁRVORE ============ -->
+<section class="page">
+  <h2><span class="n">2</span>Onde o coordenador realmente pensa</h2>
+  <p>A maior parte do trabalho do coordenador é seguir o roteiro do SKILL.md. Só alguns momentos exigem julgamento de verdade, e são eles que justificam um modelo forte.</p>
+
+  <svg viewBox="0 0 680 262" width="100%" style="margin:1mm 0 2mm">
+    <g font-size="11">
+      <!-- linha: rótulo em x=0, barra começa em 250, largura máx 300 -->
+      <text x="0" y="22" font-weight="600">Escrever as specs dos workers</text>
+      <rect x="250" y="9" width="300" height="18" rx="3" fill="#8250df"/><text x="558" y="22" fill="#8250df" font-weight="600">Alto</text>
+      <text x="0" y="38" font-size="9.5" fill="#59636e">spec ruim gera trabalho ruim, mesmo com worker forte</text>
+
+      <text x="0" y="66" font-weight="600">Síntese do conselho</text>
+      <rect x="250" y="53" width="285" height="18" rx="3" fill="#8250df"/><text x="558" y="66" fill="#8250df" font-weight="600">Alto</text>
+      <text x="0" y="82" font-size="9.5" fill="#59636e">juntar 3 propostas sem contradição é trabalho de arquiteto</text>
+
+      <text x="0" y="110" font-weight="600">Dividir a tarefa em faixas</text>
+      <rect x="250" y="97" width="270" height="18" rx="3" fill="#8250df"/><text x="558" y="110" fill="#8250df" font-weight="600">Alto</text>
+      <text x="0" y="126" font-size="9.5" fill="#59636e">errar o que é independente faz as faixas se atropelarem</text>
+
+      <text x="0" y="154" font-weight="600">Juntar a lista de correções</text>
+      <rect x="250" y="141" width="180" height="18" rx="3" fill="#1a7f64"/><text x="558" y="154" fill="#1a7f64" font-weight="600">Médio</text>
+      <text x="0" y="170" font-size="9.5" fill="#59636e">separar problema real de coisa fora do escopo</text>
+
+      <text x="0" y="198" font-weight="600">Escolher o padrão</text>
+      <rect x="250" y="185" width="150" height="18" rx="3" fill="#1a7f64"/><text x="558" y="198" fill="#1a7f64" font-weight="600">Médio</text>
+      <text x="0" y="214" font-size="9.5" fill="#59636e">a tabela ajuda; tarefa ambígua confunde modelo fraco</text>
+
+      <text x="0" y="242" font-weight="600">Rodar o Orca, ler receipts, relatório</text>
+      <rect x="250" y="229" width="60" height="18" rx="3" fill="#6e7781"/><text x="558" y="242" fill="#6e7781" font-weight="600">Baixo</text>
+      <text x="0" y="258" font-size="9.5" fill="#59636e">é seguir o roteiro; qualquer modelo faz</text>
+    </g>
+  </svg>
+
+  <h2 style="margin-top:6mm"><span class="n">3</span>Árvore de decisão</h2>
+  <p class="muted small">Responda de cima para baixo. A primeira resposta "sim" define o coordenador.</p>
+
+  <svg viewBox="0 0 680 330" width="100%">
+    <defs>
+      <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#59636e"/></marker>
+    </defs>
+    <g font-size="11">
+      <!-- perguntas à esquerda (x 0..400), resultados à direita (x 470..680) -->
+      <rect x="0" y="0" width="400" height="46" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+      <text x="14" y="20" font-weight="600">1. É conselho de modelos, ou tarefa grande</text>
+      <text x="14" y="36" font-weight="600">e mal definida (você diz o problema, não as partes)?</text>
+      <line x1="400" y1="23" x2="466" y2="23" stroke="#59636e" stroke-width="1.4" marker-end="url(#b)"/><text x="433" y="17" text-anchor="middle" font-size="10" fill="#59636e">sim</text>
+      <rect x="468" y="3" width="212" height="40" rx="8" fill="#f3effc" stroke="#8250df"/><text x="574" y="27" text-anchor="middle" font-weight="600" fill="#8250df">Forte</text>
+      <line x1="200" y1="46" x2="200" y2="74" stroke="#59636e" stroke-width="1.4" marker-end="url(#b)"/><text x="210" y="64" font-size="10" fill="#59636e">não</text>
+
+      <rect x="0" y="76" width="400" height="46" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+      <text x="14" y="96" font-weight="600">2. O coordenador médio já errou nessa tarefa?</text>
+      <text x="14" y="112" font-size="10" fill="#59636e">padrão errado, workers confusos, spec fraca</text>
+      <line x1="400" y1="99" x2="466" y2="99" stroke="#59636e" stroke-width="1.4" marker-end="url(#b)"/><text x="433" y="93" text-anchor="middle" font-size="10" fill="#59636e">sim</text>
+      <rect x="468" y="79" width="212" height="40" rx="8" fill="#f3effc" stroke="#8250df"/><text x="574" y="103" text-anchor="middle" font-weight="600" fill="#8250df">Forte</text>
+      <line x1="200" y1="122" x2="200" y2="150" stroke="#59636e" stroke-width="1.4" marker-end="url(#b)"/><text x="210" y="140" font-size="10" fill="#59636e">não</text>
+
+      <rect x="0" y="152" width="400" height="46" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+      <text x="14" y="172" font-weight="600">3. O código é difícil de entender só localizando</text>
+      <text x="14" y="188" font-weight="600">arquivos? (domínio complexo, sem AGENTS.md)</text>
+      <line x1="400" y1="175" x2="466" y2="175" stroke="#59636e" stroke-width="1.4" marker-end="url(#b)"/><text x="433" y="169" text-anchor="middle" font-size="10" fill="#59636e">sim</text>
+      <rect x="468" y="155" width="212" height="40" rx="8" fill="#ffffff" stroke="#8250df" stroke-dasharray="5 3"/>
+      <text x="574" y="172" text-anchor="middle" font-weight="600" fill="#8250df">Forte no planejamento</text>
+      <text x="574" y="187" text-anchor="middle" font-size="10" fill="#1a7f64">médio na execução</text>
+      <line x1="200" y1="198" x2="200" y2="226" stroke="#59636e" stroke-width="1.4" marker-end="url(#b)"/><text x="210" y="216" font-size="10" fill="#59636e">não</text>
+
+      <rect x="0" y="228" width="400" height="46" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
+      <text x="14" y="248" font-weight="600">4. Tarefa simples e a cota da família</text>
+      <text x="14" y="264" font-weight="600">do coordenador está curta?</text>
+      <line x1="400" y1="251" x2="466" y2="251" stroke="#59636e" stroke-width="1.4" marker-end="url(#b)"/><text x="433" y="245" text-anchor="middle" font-size="10" fill="#59636e">sim</text>
+      <rect x="468" y="231" width="212" height="40" rx="8" fill="#f0f1f3" stroke="#6e7781"/>
+      <text x="574" y="248" text-anchor="middle" font-weight="600" fill="#6e7781">Leve, ou troque de CLI</text>
+      <text x="574" y="263" text-anchor="middle" font-size="10" fill="#59636e">Flash, ou coordenador da outra família</text>
+      <line x1="200" y1="274" x2="200" y2="296" stroke="#59636e" stroke-width="1.4" marker-end="url(#b)"/><text x="210" y="290" font-size="10" fill="#59636e">não</text>
+
+      <rect x="100" y="298" width="200" height="30" rx="8" fill="#e9f6f1" stroke="#1a7f64"/>
+      <text x="200" y="318" text-anchor="middle" font-weight="600" fill="#1a7f64">Médio (padrão)</text>
+    </g>
+  </svg>
+
+  <div class="foot"><span>jefsu · roteiro do coordenador</span><span>3</span></div>
+</section>
+
+<!-- ============ PÁGINA 4: EXEMPLOS ============ -->
+<section class="page">
+  <h2><span class="n">4</span>Seis exemplos comentados</h2>
+  <p class="muted">Pedidos típicos, o padrão que o jefsu escolheria e o coordenador que vale a pena.</p>
+
+  <div class="card medio">
+    <div class="hd"><span class="q">"Corrigir o texto da mensagem de erro no login"</span><span class="tag t-medio">Médio ou Leve</span></div>
+    <div class="meta">Padrão: worker único · acorda ~2 vezes</div>
+    <p>Spec trivial, um arquivo e nada a decidir. Coordenador forte aqui é dinheiro jogado fora. Se a cota estiver curta, o Flash dá conta.</p>
+  </div>
+
+  <div class="card medio">
+    <div class="hd"><span class="q">"Adicionar filtro por data na tela de pedidos (front + API)"</span><span class="tag t-medio">Médio</span></div>
+    <div class="meta">Padrão: faixas (<code>web/</code> e <code>api/</code>) ou construtor + verificador · acorda ~4 a 6 vezes</div>
+    <p>A divisão é óbvia pela pasta e a tabela do SKILL.md resolve. Se as duas partes mexem no mesmo arquivo (um DTO compartilhado, por exemplo), o certo é um worker único, e o médio percebe isso no levantamento.</p>
+  </div>
+
+  <div class="card medio">
+    <div class="hd"><span class="q">"O relatório mensal leva 40 s; temos um benchmark"</span><span class="tag t-medio">Médio</span></div>
+    <div class="meta">Padrão: Best of N · acorda ~8 vezes</div>
+    <p>Execução longa, mas com <b>pouco julgamento</b>: quem escolhe a vencedora é o teste, não o coordenador. É caro em acordadas e barato em raciocínio, o caso perfeito para o médio.</p>
+  </div>
+
+  <div class="card forte">
+    <div class="hd"><span class="q">"Suportar login via SSO em todos os sistemas"</span><span class="tag t-forte">Forte</span></div>
+    <div class="meta">Padrão: conselho, depois construtor + time de revisores · acorda ~12 vezes ou mais</div>
+    <p>O coordenador sintetiza três propostas e escreve specs de algo crítico (autenticação). Um erro de desenho aqui custa muito mais do que a cota extra. No Claude Code: Opus para planejar e sintetizar, Sonnet para acompanhar os workers.</p>
+  </div>
+
+  <div class="card forte">
+    <div class="hd"><span class="q">"Refatorar o módulo de faturamento legado"</span><span class="tag t-forte">Forte no plano</span></div>
+    <div class="meta">Padrão: faixas ou worker único · projeto sem AGENTS.md, com regras de negócio escondidas</div>
+    <p>A decisão difícil é <b>dividir sem quebrar acoplamentos</b> e escrever specs que expliquem as regras escondidas. Depois que as specs estão prontas, o resto é rotina: troque para o médio.</p>
+  </div>
+
+  <div class="card forte">
+    <div class="hd"><span class="q">Uma tarefa média que voltou errada</span><span class="tag t-forte">Forte na nova tentativa</span></div>
+    <div class="meta">Sinais: worker perguntou várias vezes, verificador reprovou por mal-entendido do pedido, padrão inadequado</div>
+    <p>Quando o problema está na spec ou na escolha do padrão, um worker mais forte não resolve. Refaça com o coordenador forte e anote em <code>licoes.md</code> para a próxima vez.</p>
+  </div>
+
+  <div class="foot"><span>jefsu · roteiro do coordenador</span><span>4</span></div>
+</section>
+
+<!-- ============ PÁGINA 5: TROCA, COTA, SINAIS ============ -->
+<section class="page">
+  <h2><span class="n">5</span>Trocar de modelo no meio (Claude Code)</h2>
+  <p>As execuções que mais pedem um coordenador forte também são as mais longas. No Claude Code dá para usar o forte só nos passos que pensam:</p>
+
+  <svg viewBox="0 0 680 112" width="100%" style="margin:0 0 1mm">
+    <g font-size="10">
+      <!-- faixa do tempo -->
+      <rect x="0" y="40" width="250" height="34" rx="6" fill="#8250df"/>
+      <rect x="252" y="40" width="250" height="34" rx="6" fill="#1a7f64"/>
+      <rect x="504" y="40" width="70" height="34" rx="6" fill="#8250df" opacity="0.55"/>
+      <rect x="576" y="40" width="104" height="34" rx="6" fill="#1a7f64"/>
+      <text x="125" y="61" text-anchor="middle" fill="#fff" font-weight="600" font-size="11">Opus · passos 1 a 4</text>
+      <text x="377" y="61" text-anchor="middle" fill="#fff" font-weight="600" font-size="11">Sonnet · passos 5 a 7</text>
+      <text x="539" y="61" text-anchor="middle" fill="#fff" font-weight="600" font-size="10">Opus</text>
+      <text x="628" y="61" text-anchor="middle" fill="#fff" font-weight="600" font-size="11">Sonnet · 8 e 9</text>
+      <!-- comandos -->
+      <text x="0" y="28" font-family="Consolas, monospace" fill="#8250df" font-weight="600">/model opus</text>
+      <text x="252" y="28" font-family="Consolas, monospace" fill="#1a7f64" font-weight="600">/model sonnet</text>
+      <text x="504" y="28" font-family="Consolas, monospace" fill="#8250df" font-weight="600" opacity="0.8">só se for conselho</text>
+      <!-- descrições -->
+      <text x="0" y="92" fill="#59636e">levantamento, escolha do padrão,</text>
+      <text x="0" y="106" fill="#59636e">specs dos workers</text>
+      <text x="252" y="92" fill="#59636e">disparar workers, ser acordado,</text>
+      <text x="252" y="106" fill="#59636e">responder perguntas, integrar</text>
+      <text x="504" y="92" fill="#59636e">síntese</text>
+      <text x="504" y="106" fill="#59636e">do plano</text>
+      <text x="576" y="92" fill="#59636e">fechamento,</text>
+      <text x="576" y="106" fill="#59636e">relatório</text>
+    </g>
+  </svg>
+  <p class="small muted">Troque antes de disparar os workers: as acordadas seguintes já saem pelo preço do Sonnet. No Antigravity o modelo é escolhido ao abrir a sessão (<code>agy --model gemini-4-hydrogen-medium</code>). Não confirmei se dá para trocar no meio, então escolha pela tarefa antes de começar.</p>
+
+  <h2 style="margin-top:3mm"><span class="n">6</span>Cota de cada família</h2>
+  <p>Uma família fica <b>curta</b> se você avisar no pedido (<code>/jefsu … — gemini curto</code>), se o <code>runs.csv</code> registrar falha por cota dela nas últimas 5 h ou se um worker dela falhar por cota. <b>O coordenador gasta a cota da própria família</b>: leve isso em conta ao escolher a CLI.</p>
+  <table>
+    <tr><th style="width:22%">Estado</th><th>Workers</th><th style="width:36%">Melhor coordenador</th></tr>
+    <tr><td><b>Tudo normal</b></td><td>Construtores <span class="fam-c">Claude</span>; revisores <span class="fam-c">Claude</span>, com 1 <span class="fam-g">Gemini</span> quando a tarefa pede (risco ou interface)</td><td>Qualquer um, pela árvore da seção 3</td></tr>
+    <tr><td><b><span class="fam-g">Gemini</span> curta</b></td><td>Tudo <span class="fam-c">Claude</span>, inclusive Best of N e conselho</td><td>Claude Code, com Sonnet. Poupa o que resta do Gemini</td></tr>
+    <tr><td><b><span class="fam-c">Claude</span> curta</b></td><td>Construtores e revisores no equivalente <span class="fam-g">Gemini</span></td><td>Antigravity, com Hydrogen medium. Não gaste Claude coordenando</td></tr>
+    <tr><td><b>As duas curtas</b></td><td>Só worker único ou construtor + 1 revisor</td><td>A família com mais folga, sempre no Leve ou no Médio</td></tr>
+  </table>
+
+  <h2 style="margin-top:4mm"><span class="n">7</span>Sinais para subir ou descer</h2>
+  <div class="grid2">
+    <div class="box" style="border-color:#8250df">
+      <div style="font-weight:600;color:#8250df;margin-bottom:2mm">Suba para o forte quando</div>
+      <ul class="check up">
+        <li>workers voltam com perguntas que a spec deveria responder</li>
+        <li>o verificador reprova por mal-entendido do pedido</li>
+        <li>as faixas se atropelaram</li>
+        <li>quebrou regras do Orca ou aprovou só pelo relatório</li>
+      </ul>
+    </div>
+    <div class="box" style="border-color:#1a7f64">
+      <div style="font-weight:600;color:#1a7f64;margin-bottom:2mm">Desça para o médio ou leve quando</div>
+      <ul class="check down">
+        <li>os relatórios em <code>C:\dev\prompts\</code> mostram tudo aprovado na 1ª rodada</li>
+        <li>as tarefas daquele projeto são repetitivas</li>
+        <li>o projeto tem AGENTS.md/CLAUDE.md bons</li>
+        <li>a cota da família do coordenador está acabando</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:-2mm">Use o <code>runs.csv</code> (colunas <code>coordenador</code>, <code>rodadas_correcao</code> e <code>veredito_final</code>) para comparar, com o tempo, os resultados de cada coordenador.</p>
+
+  <div class="foot"><span>jefsu · roteiro do coordenador</span><span>5</span></div>
+</section>
+
+</body>
+</html>
