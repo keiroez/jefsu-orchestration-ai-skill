@@ -65,7 +65,7 @@
 
 <!-- ============ PÁGINA 1: CAPA ============ -->
 <section class="page">
-  <div class="muted small" style="letter-spacing:1px;text-transform:uppercase;margin-bottom:3mm">Roteiro · skill jefsu · novembro de 2026</div>
+  <div class="muted small" style="letter-spacing:1px;text-transform:uppercase;margin-bottom:3mm">Roteiro · skill jefsu · dezembro de 2026</div>
   <h1>Qual modelo usar como coordenador</h1>
   <p class="lead">Quando vale pagar por um Opus ou um Gemini mais avançado no papel de coordenador, e quando um modelo médio basta. Vale para o Antigravity (Gemini) e para o Claude Code (Claude), ambos rodando dentro do Orca.</p>
 
@@ -75,20 +75,24 @@
   <table>
     <tr><th style="width:40%">Situação</th><th>Antigravity</th><th>Claude Code</th></tr>
     <tr><td><b>Padrão</b>: tarefa simples ou média com pedido claro (a maioria)</td>
-        <td><span class="tag t-medio">Médio</span><br><code>gemini-4-hydrogen-medium</code></td>
+        <td><span class="tag t-medio">Médio</span><br>Hydrogen medium</td>
         <td><span class="tag t-medio">Médio</span><br><code>/model sonnet</code></td></tr>
     <tr><td>Tarefa simples e repetitiva, com a cota do coordenador apertada</td>
-        <td><span class="tag t-leve">Leve</span><br><code>gemini-3.8-flash-high</code> (testar antes)</td>
+        <td><span class="tag t-leve">Leve</span><br>Hydrogen low (testar antes)</td>
         <td><span class="tag t-medio">Médio</span><br>Sonnet</td></tr>
     <tr><td>Conselho de modelos, ou tarefa grande e mal definida</td>
-        <td><span class="tag t-forte">Forte</span><br><code>gemini-4-hydrogen-high</code> ou <code>-xhigh</code></td>
+        <td><span class="tag t-forte">Forte</span><br>Hydrogen high ou xhigh</td>
         <td><span class="tag t-forte">Forte</span> no planejamento<br>Opus, depois Sonnet (seção 5)</td></tr>
     <tr><td>O coordenador médio já errou nessa tarefa</td>
         <td><span class="tag t-forte">Forte</span><br>Hydrogen high</td>
         <td><span class="tag t-forte">Forte</span><br>Opus</td></tr>
   </table>
 
-  <h3 style="margin-top:8mm">Neste roteiro</h3>
+  <p class="small muted" style="margin-top:2.5mm">Os nomes são linhas de modelo, sem versão. No Claude Code, <code>/model sonnet</code> e <code>/model opus</code> já usam a versão atual. No Antigravity, veja os IDs com <code>agy models</code>.</p>
+
+  <div class="takeaway" style="margin-top:4mm"><b>E os workers?</b> Este roteiro trata só do coordenador, que você escolhe ao abrir a sessão. Os modelos dos workers a skill descobre no Orca a cada execução. Para escolher você: <code>/jefsu construtor=opus:high revisor=gemini &lt;tarefa&gt;</code>. Detalhes no README.</div>
+
+  <h3 style="margin-top:6mm">Neste roteiro</h3>
   <ol class="toc">
     <li>Como o coordenador gasta tokens</li>
     <li>Onde o coordenador realmente pensa</li>
@@ -99,11 +103,11 @@
     <li>Sinais para subir ou descer</li>
   </ol>
 
-  <div class="box" style="margin-top:8mm">
+  <div class="box" style="margin-top:6mm">
     <div class="small muted" style="margin-bottom:1.5mm"><b>Legenda usada nos gráficos</b></div>
     <span class="tag t-forte">Forte</span> Opus · Hydrogen high/xhigh &nbsp;&nbsp;
     <span class="tag t-medio">Médio</span> Sonnet · Hydrogen medium &nbsp;&nbsp;
-    <span class="tag t-leve">Leve</span> Gemini Flash<br>
+    <span class="tag t-leve">Leve</span> Hydrogen low<br>
     <span style="display:inline-block;margin-top:2mm"><span class="fam-c">●</span> família Claude &nbsp;&nbsp; <span class="fam-g">●</span> família Gemini</span>
   </div>
 
@@ -141,13 +145,13 @@
     <line x1="462" y1="130" x2="520" y2="175" stroke="#59636e" stroke-width="1.2" marker-end="url(#a)"/>
     <rect x="522" y="22" width="150" height="44" rx="7" fill="#fff" stroke="#c8643b" stroke-width="1.5"/>
     <text x="597" y="41" text-anchor="middle" font-size="11.5" font-weight="600">Construtor</text>
-    <text x="597" y="57" text-anchor="middle" font-size="10" fill="#c8643b">Claude Sonnet / Opus</text>
+    <text x="597" y="57" text-anchor="middle" font-size="10" fill="#c8643b">padrão: Claude Sonnet / Opus</text>
     <rect x="522" y="88" width="150" height="44" rx="7" fill="#fff" stroke="#c8643b" stroke-width="1.5"/>
     <text x="597" y="107" text-anchor="middle" font-size="11.5" font-weight="600">Revisor (padrão)</text>
     <text x="597" y="123" text-anchor="middle" font-size="10" fill="#c8643b">Claude Sonnet</text>
     <rect x="522" y="154" width="150" height="44" rx="7" fill="#fff" stroke="#3b6fc8" stroke-width="1.5" stroke-dasharray="5 3"/>
     <text x="597" y="173" text-anchor="middle" font-size="11.5" font-weight="600">Revisor extra</text>
-    <text x="597" y="189" text-anchor="middle" font-size="10" fill="#3b6fc8">Gemini, quando a tarefa pede</text>
+    <text x="597" y="189" text-anchor="middle" font-size="10" fill="#3b6fc8">outra família, se a tarefa pede</text>
     <!-- loop de acordar -->
     <path d="M422,150 C422,215 237,215 237,152" fill="none" stroke="#8250df" stroke-width="2" marker-end="url(#ap)"/>
     <text x="330" y="228" text-anchor="middle" font-size="11" fill="#8250df" font-weight="600">Orca acorda o coordenador: contexto inteiro reenviado</text>
@@ -270,7 +274,7 @@
       <line x1="400" y1="251" x2="466" y2="251" stroke="#59636e" stroke-width="1.4" marker-end="url(#b)"/><text x="433" y="245" text-anchor="middle" font-size="10" fill="#59636e">sim</text>
       <rect x="468" y="231" width="212" height="40" rx="8" fill="#f0f1f3" stroke="#6e7781"/>
       <text x="574" y="248" text-anchor="middle" font-weight="600" fill="#6e7781">Leve, ou troque de CLI</text>
-      <text x="574" y="263" text-anchor="middle" font-size="10" fill="#59636e">Flash, ou coordenador da outra família</text>
+      <text x="574" y="263" text-anchor="middle" font-size="10" fill="#59636e">Hydrogen low, ou outra família</text>
       <line x1="200" y1="274" x2="200" y2="296" stroke="#59636e" stroke-width="1.4" marker-end="url(#b)"/><text x="210" y="290" font-size="10" fill="#59636e">não</text>
 
       <rect x="100" y="298" width="200" height="30" rx="8" fill="#e9f6f1" stroke="#1a7f64"/>
@@ -289,7 +293,7 @@
   <div class="card medio">
     <div class="hd"><span class="q">"Corrigir o texto da mensagem de erro no login"</span><span class="tag t-medio">Médio ou Leve</span></div>
     <div class="meta">Padrão: worker único · acorda ~2 vezes</div>
-    <p>Spec trivial, um arquivo e nada a decidir. Coordenador forte aqui é dinheiro jogado fora. Se a cota estiver curta, o Flash dá conta.</p>
+    <p>Spec trivial, um arquivo e nada a decidir. Coordenador forte aqui é dinheiro jogado fora. Se a cota estiver curta, um modelo leve dá conta.</p>
   </div>
 
   <div class="card medio">
@@ -356,16 +360,16 @@
       <text x="576" y="106" fill="#59636e">relatório</text>
     </g>
   </svg>
-  <p class="small muted">Troque antes de disparar os workers: as acordadas seguintes já saem pelo preço do Sonnet. No Antigravity o modelo é escolhido ao abrir a sessão (<code>agy --model gemini-4-hydrogen-medium</code>). Não confirmei se dá para trocar no meio, então escolha pela tarefa antes de começar.</p>
+  <p class="small muted">Troque antes de disparar os workers: as acordadas seguintes já saem pelo preço do Sonnet. No Antigravity o modelo é escolhido ao abrir a sessão (<code>agy --model &lt;ID&gt;</code>, com o ID de <code>agy models</code>). Não confirmei se dá para trocar no meio, então escolha pela tarefa antes de começar.</p>
 
   <h2 style="margin-top:3mm"><span class="n">6</span>Cota de cada família</h2>
-  <p>Uma família fica <b>curta</b> se você avisar no pedido (<code>/jefsu … — gemini curto</code>), se o <code>runs.csv</code> registrar falha por cota dela nas últimas 5 h ou se um worker dela falhar por cota. <b>O coordenador gasta a cota da própria família</b>: leve isso em conta ao escolher a CLI.</p>
+  <p>A skill lê a cota no Orca. Uma família fica <b>curta</b> com 80% da janela de 5 h ou 90% da semanal já usados, se você avisar (<code>/jefsu curta=gemini …</code>) ou se um worker dela falhar por cota. <b>O coordenador gasta a cota da própria CLI</b>: leve isso em conta ao escolhê-la.</p>
   <table>
     <tr><th style="width:22%">Estado</th><th>Workers</th><th style="width:36%">Melhor coordenador</th></tr>
-    <tr><td><b>Tudo normal</b></td><td>Construtores <span class="fam-c">Claude</span>; revisores <span class="fam-c">Claude</span>, com 1 <span class="fam-g">Gemini</span> quando a tarefa pede (risco ou interface)</td><td>Qualquer um, pela árvore da seção 3</td></tr>
-    <tr><td><b><span class="fam-g">Gemini</span> curta</b></td><td>Tudo <span class="fam-c">Claude</span>, inclusive Best of N e conselho</td><td>Claude Code, com Sonnet. Poupa o que resta do Gemini</td></tr>
-    <tr><td><b><span class="fam-c">Claude</span> curta</b></td><td>Construtores e revisores no equivalente <span class="fam-g">Gemini</span></td><td>Antigravity, com Hydrogen medium. Não gaste Claude coordenando</td></tr>
-    <tr><td><b>As duas curtas</b></td><td>Só worker único ou construtor + 1 revisor</td><td>A família com mais folga, sempre no Leve ou no Médio</td></tr>
+    <tr><td><b>Tudo normal</b></td><td>Construtores <span class="fam-c">Claude</span>; revisores <span class="fam-c">Claude</span>, com 1 de outra família (<span class="fam-g">Gemini</span>, Codex etc.) quando a tarefa pede</td><td>Qualquer um, pela árvore da seção 3</td></tr>
+    <tr><td><b><span class="fam-g">Gemini</span> curta</b></td><td><span class="fam-c">Claude</span> e as demais famílias com cota</td><td>Claude Code, com Sonnet. Poupa o que resta do Gemini</td></tr>
+    <tr><td><b><span class="fam-c">Claude</span> curta</b></td><td><span class="fam-c">Claude</span> do Antigravity, que tem cota separada; sem ela, <span class="fam-g">Gemini</span></td><td>Antigravity, com Hydrogen medium. Não gaste Claude coordenando</td></tr>
+    <tr><td><b>Todas curtas</b></td><td>Só worker único ou construtor + 1 revisor</td><td>A família com mais folga, sempre no Leve ou no Médio</td></tr>
   </table>
 
   <h2 style="margin-top:4mm"><span class="n">7</span>Sinais para subir ou descer</h2>
