@@ -1,0 +1,27 @@
+{
+  "cota": { "sessao": 80, "semana": 90 },
+  "construcao": ["claude", "gemini"],
+  "revisao": ["claude", "gemini"],
+  "familias": {
+    "claude": {
+      "agentes": ["claude", "antigravity"],
+      "simples": { "linhas": ["sonnet"], "esforco": "low" },
+      "medio": { "linhas": ["sonnet"], "esforco": "medium" },
+      "forte": { "linhas": ["opus"], "esforco": "medium" },
+      "variantes": ["opus:medium", "sonnet:high", "sonnet:medium"]
+    },
+    "gemini": {
+      "agentes": ["antigravity"],
+      "simples": { "linhas": ["carbon", "neon"], "esforco": "medium" },
+      "medio": { "linhas": ["carbon", "neon"], "esforco": "medium" },
+      "forte": { "linhas": ["carbon", "neon"], "esforco": "high" },
+      "variantes": ["carbon:high", "neon:high", "carbon:medium"]
+    }
+  },
+  "generica": {
+    "simples": { "linhas": [], "esforco": "low" },
+    "medio": { "linhas": [], "esforco": "medium" },
+    "forte": { "linhas": [], "esforco": "high" },
+    "variantes": ["*:high", "*:medium", "*:low"]
+  }
+}

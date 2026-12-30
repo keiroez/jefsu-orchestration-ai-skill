@@ -8,11 +8,11 @@ No jefsu, o conselho produz um PLANO, não código. O plano vira a spec de um co
 
 | Papel | Modelos |
 |---|---|
-| Propostas (3, em paralelo) | `--agent claude --model claude-opus-5-5 --effort medium`; `--agent antigravity --model gemini-4-carbon-high`; `--agent antigravity --model gemini-4-neon-high` |
-| Juízes (3 NOVOS, em paralelo) | os mesmos 3 modelos, em workers novos |
+| Propostas (3, em paralelo) | papéis `conselho-1`, `conselho-2` e `conselho-3` da saída do `frota.ps1` |
+| Juízes (3 NOVOS, em paralelo) | os mesmos 3 papéis, em workers novos |
 | Síntese | você (coordenador) |
 
-Cota: Gemini CURTA → troque cada Gemini por `--agent claude --model claude-sonnet-5-5 --effort high` (propostas e juízes). Claude CURTA → troque o Opus por `--agent antigravity --model gemini-4-argon-high`. Com alguma família CURTA, só rode o conselho se o usuário pedir.
+O script já escolhe famílias diferentes quando há e faz as trocas por cota. Se vierem menos de 3 papéis, repita o `conselho-1` para completar. Se restar só uma família NORMAL ou nenhuma por causa de cota, só rode o conselho se o usuário pedir.
 
 Todos rodam `--worktree current` e são SOMENTE LEITURA: leem o código, não editam nada.
 

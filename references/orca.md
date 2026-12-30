@@ -1,6 +1,6 @@
 # Comandos do Orca para o jefsu
 
-Conferidos na CLI do Orca 1.4.272. Use só estes. Os textos longos vão sempre em arquivo, passados com `--spec-file`. Nunca use heredoc nem here-string.
+Conferidos na CLI do Orca 1.4.272; a descoberta de agentes, modelos e cota (`scripts/frota.ps1`), na 1.4.325. Use só estes. Os textos longos vão sempre em arquivo, passados com `--spec-file`. Nunca use heredoc nem here-string.
 
 ## Run e tasks
 
@@ -27,7 +27,7 @@ orca orchestration worker-start --environment local --task <taskId> --worktree n
 orca orchestration worker-start --environment local --task <taskId> --worktree branch:<branch> <FLAGS_DO_MODELO> --json
 ```
 
-- `<FLAGS_DO_MODELO>` vem da tabela de modelos do SKILL.md.
+- `<FLAGS_DO_MODELO>` é a linha do papel na saída do `scripts/frota.ps1` (seção Modelos do SKILL.md).
 - Guarde de cada receipt: `dispatchId`, o caminho e a branch da worktree, `keepOpenByDefault` e `next`. Se o receipt tiver `next`, siga-o.
 - Se a branch não vier no receipt, descubra com `git worktree list --porcelain`.
 - Não existe flag de "somente leitura": isso é garantido pela spec (templates/verificador.md).
@@ -39,8 +39,8 @@ Cada `worker-start` espera o agente ficar pronto (~10 s). Inicie o grupo num ÚN
 ```powershell
 $d = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid()))
 $jobs = @(
-  @{ n='faixa-a'; a='orchestration worker-start --environment local --task <taskA> --worktree new-child --name faixa-a --agent claude --model claude-sonnet-5-5 --effort medium --json' },
-  @{ n='faixa-b'; a='orchestration worker-start --environment local --task <taskB> --worktree new-child --name faixa-b --agent claude --model claude-sonnet-5-5 --effort medium --json' }
+  @{ n='faixa-a'; a='orchestration worker-start --environment local --task <taskA> --worktree new-child --name faixa-a <FLAGS_DO_MODELO> --json' },
+  @{ n='faixa-b'; a='orchestration worker-start --environment local --task <taskB> --worktree new-child --name faixa-b <FLAGS_DO_MODELO> --json' }
 )
 $starts = foreach ($j in $jobs) {
   $p = Start-Process -FilePath 'orca' -NoNewWindow -PassThru -WorkingDirectory (Get-Location) -ArgumentList $j.a `
@@ -75,7 +75,7 @@ orca orchestration gate-resolve --id <gateId> --resolution "<decisão do usuári
 
 ## Falhas
 
-- `worker-start` falhou: NÃO rode igual de novo. Leia `failedStage`. Só tente outra vez depois que a causa mudar (ex.: outro modelo por limite de uso), com:
+- `worker-start` falhou: NÃO rode igual de novo. Leia `failedStage`. Só tente outra vez depois que a causa mudar (ex.: outro modelo por limite de uso, com as flags novas do `frota.ps1`), com:
   `orca orchestration worker-start --environment local --task <taskId> --retry-of <dispatchId> --worktree <local> <FLAGS_DO_MODELO> --json`
 - 3 falhas na mesma cadeia de `--retry-of` derrubam a task (`circuit_broken`): vira pendência para o usuário. Nunca contorne com uma task ou run nova.
 - `escalation` com `stopReason`:

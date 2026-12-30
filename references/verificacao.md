@@ -4,19 +4,19 @@ Base: o modelo julga mal o próprio trabalho e prefere a própria resposta. Por 
 
 ## Qual família em cada revisor
 
-Padrão: **Claude** (revisor Claude da tabela do SKILL.md). Troque UM revisor para **Gemini** (`gemini-4-carbon-medium`) só se Gemini estiver NORMAL e a tarefa tiver um destes ganhos:
+Padrão: papel `revisor` da saída do `frota.ps1` (diff de até ~50 linhas: `revisor-curto`). Troque UM revisor pelo papel `revisor-cruzado` (família diferente da do construtor) só se ele existir e a tarefa tiver um destes ganhos:
 
-| Situação | Revisor que vai para Gemini |
+| Situação | Foco que vai para o `revisor-cruzado` |
 |---|---|
-| Mudança de risco: autenticação/autorização, SQL/migrations, dados pessoais, infra/CI | foco A (cumpre o pedido); B (segurança) fica Claude |
-| Interface com fluxo novo ou alterado | foco D (UX) |
-| Conselho ou tarefa difícil em que o construtor foi Opus | foco A |
-| Construtor foi Gemini (Best of N, substituto por cota) | nenhum: todos Claude |
+| Mudança de risco: autenticação/autorização, SQL/migrations, dados pessoais, infra/CI | A (cumpre o pedido); B (segurança) fica no `revisor` |
+| Interface com fluxo novo ou alterado | D (UX) |
+| Conselho, ou tarefa que usou o `construtor-dificil` | A |
+| Construtor e `revisor` são da mesma família por falta de cota na outra | A |
 
-Ajustes pela cota (seção Cota do SKILL.md):
-- Gemini CURTA: todos Claude, sem exceção.
-- Claude CURTA: todos Gemini, exceto se o construtor também foi Gemini; aí use 1 revisor Claude `--effort low` no foco A.
-- Na dúvida, ou em tarefa média comum: Claude.
+- `revisor` já é de família diferente da do construtor: não troque nenhum.
+- `revisor-cruzado: nenhum`: todos no `revisor`. O script já considerou a cota e a escolha do usuário.
+- A família que conta é a de quem construiu DE FATO (no Best of N, a da vencedora). Se não for a do `construtor-padrao`, rode o `frota.ps1` com as mesmas opções e `-Construtor <agente/modelo vencedor>` e use os revisores dessa saída.
+- Na dúvida, ou em tarefa média comum: `revisor`.
 
 ## O que o verificador recebe (e só isso)
 
@@ -47,7 +47,7 @@ Escolha de 2 a 4 revisores, cada um com UM foco, conforme o que o diff toca:
 | C. Simplicidade (código fora do escopo, complexidade, duplicação) | diff grande |
 | D. UX (fluxo, mensagens, acessibilidade, estados vazios/erro) | toca interface |
 
-Família de cada um: seção "Qual família em cada revisor". Focos diferentes já diversificam o olhar mesmo com todos em Claude. Inicie todos juntos (forma paralela do [orca.md](orca.md)), no máximo 4, e encerre o turno.
+Família de cada um: seção "Qual família em cada revisor". Focos diferentes já diversificam o olhar mesmo com todos na mesma família. Inicie todos juntos (forma paralela do [orca.md](orca.md)), no máximo 4, e encerre o turno.
 
 ## Rodadas de correção
 

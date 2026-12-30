@@ -6,12 +6,8 @@ Bons casos: bug difícil com reprodução automatizável, otimização com bench
 
 ## Limites
 
-- N = 3. No máximo 1 Opus.
-- Tentativas com modelos DIFERENTES, para diversificar:
-  1. `--agent claude --model claude-opus-5-5 --effort medium`
-  2. `--agent claude --model claude-sonnet-5-5 --effort high`
-  3. `--agent antigravity --model gemini-4-carbon-high` (Gemini CURTA: `--agent claude --model claude-sonnet-5-5 --effort medium`)
-- Claude CURTA: só rode Best of N se o usuário pedir; aí troque as tentativas 1 e 2 por `gemini-4-carbon-high` e `gemini-4-neon-high`.
+- N = 3, com modelos DIFERENTES: papéis `best-of-n-1`, `best-of-n-2` e `best-of-n-3` da saída do `frota.ps1`. Se vierem só 2, rode com N = 2; com 1, use construtor + verificador.
+- Cota: se restar só uma família NORMAL ou nenhuma por causa de cota, só rode se o usuário pedir. O script já faz as trocas.
 
 ## Passos
 
@@ -20,7 +16,7 @@ Bons casos: bug difícil com reprodução automatizável, otimização com bench
    - Revise a spec do teste com cuidado: ele é o juiz. Se for fraco, a vencedora será fraca.
 2. **Tentativas.** Grave UMA spec ([worker.md](../templates/worker.md)) com o objetivo, o comando do teste que decide, "não altere o teste" e "faça UM commit ao terminar". Crie 3 tasks com essa spec e inicie as 3 juntas:
    `--worktree new-child --name bon-t1 --base-branch <branch-da-base>` (t2, t3 iguais, cada uma com o próprio modelo; sem a task base, omita `--base-branch`). Encerre o turno.
-3. **Avaliação.** Quando as 3 terminarem, inicie UM avaliador (`--agent claude --model claude-sonnet-5-5 --effort low`, `--worktree current`, somente leitura) com a spec:
+3. **Avaliação.** Quando as 3 terminarem, inicie UM avaliador (papel `avaliador`, `--worktree current`, somente leitura) com a spec:
    "Para cada worktree (<caminhos>), rode `<comando do teste>` dentro dela e `git diff --stat <base>...HEAD`. Não edite nada. Responda numa tabela: tentativa | passou (sim/não/métrica) | linhas alteradas | arquivos alterados | o teste foi alterado? (sim/não)."
 4. **Escolha (você, sem LLM julgando código):**
    - descarte quem alterou o teste ou não passou;
@@ -29,4 +25,4 @@ Bons casos: bug difícil com reprodução automatizável, otimização com bench
 5. **Verificação** da vencedora na worktree dela ([verificacao.md](verificacao.md)), com a família escolhida pela regra de lá. Sendo grande, use o time de revisores.
 6. **Integração**: "uma única branch" em [integracao.md](integracao.md). As perdedoras e a base são removidas na limpeza.
 
-No relatório, registre qual modelo venceu. Isso alimenta o runs.csv e ajusta a tabela de modelos ao longo do tempo.
+No relatório, registre qual modelo venceu. Isso alimenta o runs.csv e ajuda a ajustar o `modelos.json` ao longo do tempo.
